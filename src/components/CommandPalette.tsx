@@ -13,6 +13,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { copy, Locale, profile, ProjectItem, projects } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface CommandItem {
   id: string;
@@ -87,11 +88,9 @@ function CommandPaletteDialog({
         label: locale === "en" ? `Copy Email (${profile.email})` : `Sao chép Email (${profile.email})`,
         icon: "copy",
         action: async () => {
-          try {
-            await navigator.clipboard.writeText(profile.email);
+          const ok = await copyToClipboard(profile.email, `mailto:${profile.email}`);
+          if (ok) {
             onNotify(locale === "en" ? "Email copied to clipboard" : "Đã sao chép email");
-          } catch {
-            window.location.href = `mailto:${profile.email}`;
           }
           onClose();
         },
@@ -102,11 +101,12 @@ function CommandPaletteDialog({
         label: locale === "en" ? `Copy Phone (${profile.phone})` : `Sao chép SĐT (${profile.phone})`,
         icon: "copy",
         action: async () => {
-          try {
-            await navigator.clipboard.writeText(profile.phone);
+          const ok = await copyToClipboard(
+            profile.phone,
+            `tel:${profile.phone.replace(/\s+/g, "")}`
+          );
+          if (ok) {
             onNotify(locale === "en" ? "Phone copied to clipboard" : "Đã sao chép số điện thoại");
-          } catch {
-            window.location.href = `tel:${profile.phone.replace(/\s+/g, "")}`;
           }
           onClose();
         },
@@ -219,7 +219,7 @@ function CommandPaletteDialog({
       aria-modal="true"
       aria-label="Command Palette"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-20 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 px-4 pt-20 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}

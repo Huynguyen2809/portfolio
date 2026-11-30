@@ -32,13 +32,15 @@ export function OverviewBento({ locale }: OverviewBentoProps) {
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Card 1: Education */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-colors hover:border-[var(--border-hover)]">
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md">
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)]">
                   {t.eduLabel}
                 </span>
-                <GraduationCap className="h-4 w-4 text-[var(--accent)]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <GraduationCap className="h-4 w-4" />
+                </span>
               </div>
               <p className="text-sm font-semibold text-[var(--text)]">
                 {profile.education.school}
@@ -47,19 +49,21 @@ export function OverviewBento({ locale }: OverviewBentoProps) {
                 {profile.education.degree[locale]}
               </p>
             </div>
-            <p className="mt-4 font-mono text-[11px] text-[var(--accent)]">
+            <p className="mt-4 font-mono text-[11px] font-medium text-[var(--accent)]">
               {profile.education.period[locale]}
             </p>
           </div>
 
           {/* Card 2: Internship */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-colors hover:border-[var(--border-hover)]">
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md">
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)]">
                   {t.expLabel}
                 </span>
-                <Briefcase className="h-4 w-4 text-[var(--emerald)]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--emerald-soft)] text-[var(--emerald)]">
+                  <Briefcase className="h-4 w-4" />
+                </span>
               </div>
               <p className="text-sm font-semibold text-[var(--text)]">
                 {profile.internship.company}
@@ -68,19 +72,21 @@ export function OverviewBento({ locale }: OverviewBentoProps) {
                 {profile.internship.role[locale]}
               </p>
             </div>
-            <p className="mt-4 font-mono text-[11px] text-[var(--emerald)]">
+            <p className="mt-4 font-mono text-[11px] font-medium text-[var(--emerald)]">
               {profile.internship.period} · Odoo &amp; Python APIs
             </p>
           </div>
 
           {/* Card 3: Location & Time */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-colors hover:border-[var(--border-hover)]">
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md">
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)]">
                   {t.locLabel}
                 </span>
-                <MapPin className="h-4 w-4 text-[var(--text-muted)]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--surface-subtle)] text-[var(--text-muted)]">
+                  <MapPin className="h-4 w-4" />
+                </span>
               </div>
               <p className="text-sm font-semibold text-[var(--text)]">
                 {profile.location[locale]}
@@ -89,19 +95,24 @@ export function OverviewBento({ locale }: OverviewBentoProps) {
                 {locale === "en" ? "Vietnam (GMT+7)" : "Việt Nam (GMT+7)"}
               </p>
             </div>
-            <p className="mt-4 font-mono text-lg font-semibold leading-none text-[var(--text)]">
-              {saigonTime}
-            </p>
+            <div className="mt-4 flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[var(--emerald)]" />
+              <p className="font-mono text-lg font-semibold leading-none text-[var(--text)]">
+                {saigonTime}
+              </p>
+            </div>
           </div>
 
           {/* Card 4: Core Focus */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-colors hover:border-[var(--border-hover)]">
+          <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md">
             <div>
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)]">
                   {t.focusLabel}
                 </span>
-                <Cpu className="h-4 w-4 text-[var(--accent)]" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                  <Cpu className="h-4 w-4" />
+                </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {t.focusItems.map((item) => (

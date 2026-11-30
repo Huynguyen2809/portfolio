@@ -1,32 +1,38 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, ExternalLink, Mail, Phone } from "lucide-react";
+import { ArrowUp, Check, Copy, ExternalLink, Mail, Phone } from "lucide-react";
 import { copy, Locale, profile } from "@/data/portfolio";
+import { copyToClipboard } from "@/lib/clipboard";
 
 interface ContactFooterProps {
   locale: Locale;
+  onNotify?: (msg: string) => void;
 }
 
-export function ContactFooter({ locale }: ContactFooterProps) {
+export function ContactFooter({ locale, onNotify }: ContactFooterProps) {
   const t = copy[locale].contact;
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
+    const ok = await copyToClipboard(profile.email, `mailto:${profile.email}`);
+    if (ok) {
       setCopied(true);
+      onNotify?.(locale === "en" ? "Email copied to clipboard" : "Đã sao chép email");
       setTimeout(() => setCopied(false), 2200);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
     }
   };
 
   return (
     <footer id="contact" className="bg-[var(--surface-subtle)]/50">
       <div className="mx-auto max-w-6xl px-5 pt-20 pb-12 md:px-8">
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm md:p-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm md:p-12">
+          <div
+            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[var(--accent)] opacity-[0.07] blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
                 {t.eyebrow}
@@ -43,7 +49,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
               <div className="flex flex-wrap gap-3">
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] shadow-xs transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-5 py-2.5 text-sm font-semibold text-[var(--bg)] shadow-xs transition-all hover:-translate-y-0.5 hover:opacity-90"
                 >
                   <Mail className="h-4 w-4" />
                   <span>{t.emailBtn}</span>
@@ -52,7 +58,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] shadow-xs transition-colors hover:border-[var(--border-hover)]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)]"
                 >
                   {copied ? (
                     <>
@@ -73,7 +79,7 @@ export function ContactFooter({ locale }: ContactFooterProps) {
                 <span>·</span>
                 <a
                   href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-1 hover:text-[var(--text)]"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>{profile.phone}</span>
@@ -100,10 +106,16 @@ export function ContactFooter({ locale }: ContactFooterProps) {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <span>{profile.location[locale]}</span>
+            <a
+              href="#"
+              aria-label="Back to top"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text)]"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

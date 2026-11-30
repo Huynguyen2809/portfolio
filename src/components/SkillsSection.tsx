@@ -36,7 +36,7 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--text-muted)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-muted)] shadow-xs">
             <Cloud className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>AWS IAM · Azure Fundamentals</span>
           </div>
@@ -46,7 +46,7 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
           {skillGroups.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs transition-colors hover:border-[var(--border-hover)]"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md"
             >
               <div className="mb-4 flex items-center justify-between">
                 <div>
@@ -66,7 +66,7 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-soft)]"
                   >
                     {item}
                   </span>

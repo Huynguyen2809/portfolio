@@ -72,10 +72,11 @@ export function ProjectsSection({
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setActiveCategory(cat)}
-                  className={`whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
                     active
-                      ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
+                      ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)] shadow-xs"
                       : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text)]"
                   }`}
                 >
@@ -86,7 +87,7 @@ export function ProjectsSection({
           </div>
         </div>
 
-        {/* 3-Card Project Grid */}
+        {/* Project Grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((project) => (
             <article
@@ -100,16 +101,16 @@ export function ProjectsSection({
                   openModal(project);
                 }
               }}
-              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[var(--border-hover)] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[var(--border-hover)] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <div>
-                <div className="mb-4 flex items-center justify-between">
+                <div className="mb-4 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--accent)]">
                     <FolderGit2 className="h-3.5 w-3.5" />
                     <span>{project.highlightBadge}</span>
                   </span>
                   <span className="font-mono text-xs text-[var(--text-muted)]">
-                    {project.year}
+                    #{project.index} · {project.year}
                   </span>
                 </div>
 
@@ -117,7 +118,11 @@ export function ProjectsSection({
                   {project.title}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                  {project.role[locale]}
+                </p>
+
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
                   {project.summary[locale]}
                 </p>
               </div>
@@ -163,7 +168,7 @@ export function ProjectsSection({
                   {selectedProject.highlightBadge}
                 </span>
                 <span className="font-mono text-xs text-[var(--text-muted)]">
-                  {selectedProject.year}
+                  #{selectedProject.index} · {selectedProject.year}
                 </span>
               </div>
               <button
@@ -171,7 +176,7 @@ export function ProjectsSection({
                 type="button"
                 onClick={() => onSelectProject(null)}
                 aria-label={t.modal.close}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text)]"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-hover)] hover:text-[var(--text)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -236,7 +241,7 @@ export function ProjectsSection({
                 href={selectedProject.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2 text-xs font-semibold text-[var(--bg)] hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2 text-xs font-semibold text-[var(--bg)] transition-opacity hover:opacity-90"
               >
                 <span>{t.modal.repo}</span>
                 <ExternalLink className="h-3.5 w-3.5" />

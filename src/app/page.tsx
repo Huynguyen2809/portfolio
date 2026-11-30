@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CommandPalette } from "@/components/CommandPalette";
 import { ContactFooter } from "@/components/ContactFooter";
@@ -12,12 +12,45 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { Locale, ProjectItem } from "@/data/portfolio";
 
+const PREFS_EVENT = "portfolio-prefs-change";
+
+function subscribePrefs(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(PREFS_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(PREFS_EVENT, callback);
+  };
+}
+
+function getLocaleSnapshot(): Locale {
+  try {
+    const saved = localStorage.getItem("portfolio-locale");
+    if (saved === "en" || saved === "vi") return saved;
+  } catch {
+    // Ignore storage access errors
+  }
+  return "en";
+}
+
+function getThemeSnapshot(): "light" | "dark" {
+  try {
+    const saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light" || saved === "dark") return saved;
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+  } catch {
+    // Ignore storage access errors
+  }
+  return "light";
+}
+
 export default function Home() {
-  const [locale, setLocale] = useState<Locale>("en");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const locale = useSyncExternalStore<Locale>(subscribePrefs, getLocaleSnapshot, () => "en");
+  const theme = useSyncExternalStore<"light" | "dark">(subscribePrefs, getThemeSnapshot, () => "light");
   const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -38,18 +71,45 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const showToast = (msg: string) => {
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
-    setTimeout(() => setToastMsg(null), 2400);
-  };
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 2400);
+  }, []);
+
+  const toggleLocale = useCallback(() => {
+    const next: Locale = getLocaleSnapshot() === "en" ? "vi" : "en";
+    try {
+      localStorage.setItem("portfolio-locale", next);
+    } catch {
+      // Ignore storage access errors
+    }
+    window.dispatchEvent(new Event(PREFS_EVENT));
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const next = getThemeSnapshot() === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {
+      // Ignore storage access errors
+    }
+    window.dispatchEvent(new Event(PREFS_EVENT));
+  }, []);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <Navbar
         locale={locale}
-        onToggleLocale={() => setLocale((prev) => (prev === "en" ? "vi" : "en"))}
+        onToggleLocale={toggleLocale}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
+        onToggleTheme={toggleTheme}
         onOpenCommand={() => setCommandOpen(true)}
       />
 
@@ -57,6 +117,7 @@ export default function Home() {
         <HeroTerminal
           locale={locale}
           onOpenCommand={() => setCommandOpen(true)}
+          onNotify={showToast}
         />
         <OverviewBento locale={locale} />
         <ExperienceSection locale={locale} />
@@ -68,21 +129,25 @@ export default function Home() {
         <SkillsSection locale={locale} />
       </main>
 
-      <ContactFooter locale={locale} />
+      <ContactFooter locale={locale} onNotify={showToast} />
 
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         locale={locale}
-        onToggleLocale={() => setLocale((prev) => (prev === "en" ? "vi" : "en"))}
+        onToggleLocale={toggleLocale}
         theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === "light" ? "dark" : "light"))}
-        onSelectProject={(project) => setSelectedProject(project)}
+        onToggleTheme={toggleTheme}
+        onSelectProject={setSelectedProject}
         onNotify={showToast}
       />
 
       {toastMsg && (
-        <div className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-xs font-medium text-[var(--text)] shadow-lg">
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 px-4 py-2.5 text-xs font-medium text-[var(--text)] shadow-lg backdrop-blur-md"
+        >
           <CheckCircle2 className="h-4 w-4 text-[var(--emerald)]" />
           <span>{toastMsg}</span>
         </div>
