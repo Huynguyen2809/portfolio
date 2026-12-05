@@ -62,7 +62,6 @@ function CommandPaletteDialog({
     };
 
     const navItems: CommandItem[] = [
-      { id: "nav-overview", group: "navigation", label: navLabels.overview, hint: "#overview", icon: "nav", action: () => go("#overview") },
       { id: "nav-experience", group: "navigation", label: navLabels.experience, hint: "#experience", icon: "nav", action: () => go("#experience") },
       { id: "nav-projects", group: "navigation", label: navLabels.projects, hint: "#projects", icon: "nav", action: () => go("#projects") },
       { id: "nav-skills", group: "navigation", label: navLabels.skills, hint: "#skills", icon: "nav", action: () => go("#skills") },
@@ -195,7 +194,7 @@ function CommandPaletteDialog({
       case "project":
         return <FolderGit2 className="h-4 w-4 text-[var(--accent)]" />;
       case "copy":
-        return <Copy className="h-4 w-4 text-[var(--emerald)]" />;
+        return <Copy className="h-4 w-4 text-[var(--accent)]" />;
       case "lang":
         return <Globe className="h-4 w-4 text-[var(--text-muted)]" />;
       case "theme":

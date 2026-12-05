@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
   variable: "--font-mono",
@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Nguyen Minh Huy — Software Engineer Fresher",
   description:
-    "Portfolio of Nguyen Minh Huy — Software Engineer Fresher experienced in Python, Java Spring Boot, Odoo ERP, React/Next.js, and workflow automation.",
+    "Portfolio of Nguyen Minh Huy — Software Engineer Fresher experienced in Python, Java Spring Boot, Odoo ERP, React/Next.js, and automation.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} scroll-smooth`}
     >
       <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-white">
         {children}

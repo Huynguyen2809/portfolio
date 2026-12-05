@@ -1,16 +1,20 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CheckCircle2 } from "lucide-react";
-import { CommandPalette } from "@/components/CommandPalette";
 import { ContactFooter } from "@/components/ContactFooter";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { Navbar } from "@/components/Navbar";
-import { OverviewBento } from "@/components/OverviewBento";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { Locale, ProjectItem } from "@/data/portfolio";
+
+const CommandPalette = dynamic(
+  () => import("@/components/CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
 
 const PREFS_EVENT = "portfolio-prefs-change";
 
@@ -114,12 +118,7 @@ export default function Home() {
       />
 
       <main>
-        <HeroTerminal
-          locale={locale}
-          onOpenCommand={() => setCommandOpen(true)}
-          onNotify={showToast}
-        />
-        <OverviewBento locale={locale} />
+        <HeroTerminal locale={locale} onNotify={showToast} />
         <ExperienceSection locale={locale} />
         <ProjectsSection
           locale={locale}
@@ -146,9 +145,9 @@ export default function Home() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 px-4 py-2.5 text-xs font-medium text-[var(--text)] shadow-lg backdrop-blur-md"
+          className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--text)] shadow-md"
         >
-          <CheckCircle2 className="h-4 w-4 text-[var(--emerald)]" />
+          <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
           <span>{toastMsg}</span>
         </div>
       )}
